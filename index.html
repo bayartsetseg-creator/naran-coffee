@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Наран Кофе — Улаанбаатар хотын төвд</title>
+<meta name="description" content="Наран Кофе — өглөө бүр шинээр шарсан кофе, гар хийцийн амттан. Сүхбаатар дүүрэг, Энхтайваны өргөн чөлөө 12.">
+<style>
+  :root {
+    --bg: #fbf7f2;
+    --surface: #ffffff;
+    --soft: #f4ebe1;
+    --ink: #2b1d14;
+    --muted: #6f5a4b;
+    --brand: #6b3e26;
+    --brand-dark: #4a2a19;
+    --accent: #e0a243;
+    --line: #e8dccf;
+    --radius: 14px;
+    --max: 1120px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--ink);
+    background: var(--bg);
+  }
+  h1, h2, h3 { font-family: Georgia, "Times New Roman", serif; line-height: 1.2; margin: 0 0 .5em; }
+  h2 { font-size: clamp(1.7rem, 3vw, 2.3rem); color: var(--brand-dark); }
+  p { margin: 0 0 1em; }
+  a { color: var(--brand); }
+  .wrap { max-width: var(--max); margin: 0 auto; padding-inline: 20px; }
+  section { padding-block: 80px; }
+  .eyebrow {
+    display: inline-block; font-size: .8rem; letter-spacing: .12em; text-transform: uppercase;
+    color: var(--brand); font-weight: 600; margin-bottom: .6em;
+  }
+  .lead { color: var(--muted); font-size: 1.08rem; max-width: 60ch; }
+
+  /* Nav */
+  header.nav {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(251, 247, 242, .92); backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 64px; }
+  .logo { display: flex; align-items: center; gap: 10px; font-family: Georgia, serif; font-size: 1.3rem; font-weight: 700; color: var(--brand-dark); text-decoration: none; }
+  .logo svg { width: 30px; height: 30px; }
+  .nav ul { list-style: none; display: flex; gap: 22px; margin: 0; padding: 0; }
+  .nav ul a { text-decoration: none; color: var(--ink); font-size: .95rem; }
+  .nav ul a:hover { color: var(--brand); }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 12px 22px; border-radius: 999px; font-weight: 600; text-decoration: none;
+    background: var(--brand); color: #fff; border: 2px solid var(--brand); transition: background .2s;
+  }
+  .btn:hover { background: var(--brand-dark); border-color: var(--brand-dark); }
+  .btn.ghost { background: transparent; color: var(--brand); }
+  .btn.ghost:hover { background: var(--brand); color: #fff; }
+  .btn.small { padding: 8px 16px; font-size: .9rem; }
+
+  /* Hero */
+  .hero { padding-block: 90px 80px; background:
+      radial-gradient(circle at 85% 20%, rgba(224,162,67,.25), transparent 45%),
+      radial-gradient(circle at 10% 90%, rgba(107,62,38,.12), transparent 40%); }
+  .hero .wrap { display: grid; grid-template-columns: 1.15fr .85fr; gap: 48px; align-items: center; }
+  .hero h1 { font-size: clamp(2.4rem, 5.5vw, 4rem); color: var(--brand-dark); }
+  .hero h1 span { color: var(--accent); }
+  .hero .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+  .hero-facts { display: flex; flex-wrap: wrap; gap: 28px; margin-top: 40px; color: var(--muted); font-size: .95rem; }
+  .hero-facts strong { display: block; font-size: 1.5rem; color: var(--brand-dark); font-family: Georgia, serif; }
+  .hero-art { aspect-ratio: 1; max-width: 420px; width: 100%; justify-self: center; }
+
+  /* Cards */
+  .grid { display: grid; gap: 20px; }
+  .grid-3 { grid-template-columns: repeat(3, 1fr); }
+  .grid-2 { grid-template-columns: repeat(2, 1fr); }
+  .card {
+    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 26px;
+  }
+  .card h3 { font-size: 1.2rem; color: var(--brand-dark); }
+  .card p:last-child { margin-bottom: 0; }
+  .icon {
+    width: 44px; height: 44px; border-radius: 12px; background: var(--soft); color: var(--brand);
+    display: grid; place-items: center; margin-bottom: 14px;
+  }
+  .icon svg { width: 22px; height: 22px; }
+
+  /* About */
+  .about .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
+  .address {
+    margin-top: 20px; padding: 18px 20px; border-left: 4px solid var(--accent);
+    background: var(--surface); border-radius: 0 var(--radius) var(--radius) 0;
+  }
+  table { width: 100%; border-collapse: collapse; }
+  td, th { padding: 12px 4px; border-bottom: 1px solid var(--line); text-align: left; }
+  tr:last-child td { border-bottom: 0; }
+  td.r, th.r { text-align: right; white-space: nowrap; }
+  .closed { color: #a0442c; font-weight: 600; }
+
+  /* Menu */
+  .menu { background: var(--soft); }
+  .menu-head { display: flex; justify-content: space-between; align-items: end; flex-wrap: wrap; gap: 16px; margin-bottom: 32px; }
+  .menu .card h3 { display: flex; align-items: center; justify-content: space-between; }
+  .menu th { font-size: .8rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); font-weight: 600; }
+  .price { font-variant-numeric: tabular-nums; font-weight: 600; }
+  .note { font-size: .85rem; color: var(--muted); }
+  .menu-side { display: grid; gap: 20px; }
+  .menu-grid { grid-template-columns: 1.2fr 1fr; }
+  .beans {
+    margin-top: 20px; display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center;
+    background: var(--brand-dark); color: #fff; border-radius: var(--radius); padding: 22px 26px;
+  }
+  .beans strong { font-family: Georgia, serif; font-size: 1.2rem; }
+  .beans .price { color: var(--accent); font-size: 1.3rem; }
+
+  /* Promo */
+  .promo-card { background: linear-gradient(135deg, var(--brand) 0%, var(--brand-dark) 100%); color: #fff; border: 0; }
+  .promo-card h3 { color: #fff; }
+  .promo-card .big { font-family: Georgia, serif; font-size: 2.6rem; color: var(--accent); line-height: 1; margin-bottom: 10px; }
+
+  /* FAQ */
+  details { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 0 22px; }
+  details + details { margin-top: 12px; }
+  summary { cursor: pointer; padding: 18px 0; font-weight: 600; list-style: none; display: flex; justify-content: space-between; gap: 12px; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; font-size: 1.3rem; color: var(--brand); line-height: 1; }
+  details[open] summary::after { content: "–"; }
+  details p { color: var(--muted); padding-bottom: 18px; margin: 0; }
+
+  /* Contact */
+  .contact { background: var(--brand-dark); color: #f4ebe1; }
+  .contact h2 { color: #fff; }
+  .contact .lead { color: #d9c7b6; }
+  .contact .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+  .contact-list { display: grid; gap: 14px; }
+  .contact-item {
+    display: flex; gap: 16px; align-items: center; padding: 18px 20px;
+    background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); border-radius: var(--radius);
+  }
+  .contact-item .icon { background: rgba(224,162,67,.18); color: var(--accent); margin: 0; flex-shrink: 0; }
+  .contact-item small { display: block; color: #bfa996; font-size: .8rem; }
+  .contact-item b { color: #fff; font-size: 1.1rem; }
+  .contact .btn { background: var(--accent); border-color: var(--accent); color: var(--brand-dark); }
+  .contact .btn:hover { background: #fff; border-color: #fff; }
+
+  footer { background: #2b1a10; color: #a8917e; font-size: .85rem; padding-block: 22px; }
+  footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+
+  /* AI chat */
+  .chat-toggle {
+    position: fixed; right: 20px; bottom: calc(20px + env(safe-area-inset-bottom, 0px)); z-index: 50;
+    display: flex; align-items: center; gap: 10px; padding: 14px 20px; border: 0; border-radius: 999px;
+    background: var(--brand); color: #fff; font: inherit; font-weight: 600; cursor: pointer;
+    box-shadow: 0 10px 30px rgba(74,42,25,.35);
+  }
+  .chat-toggle:hover { background: var(--brand-dark); }
+  .chat-toggle svg { width: 22px; height: 22px; }
+  .chat-panel {
+    position: fixed; right: 20px; bottom: calc(88px + env(safe-area-inset-bottom, 0px)); z-index: 50;
+    width: min(380px, calc(100vw - 32px)); height: min(540px, calc(100vh - 120px));
+    display: flex; flex-direction: column; background: var(--surface);
+    border: 1px solid var(--line); border-radius: 18px; overflow: hidden;
+    box-shadow: 0 20px 50px rgba(43,29,20,.25);
+  }
+  .chat-head { display: flex; align-items: center; justify-content: space-between; padding: 14px 18px; background: var(--brand-dark); color: #fff; }
+  .chat-head b { display: block; font-family: Georgia, serif; font-size: 1.05rem; }
+  .chat-head small { color: #d9c7b6; }
+  .chat-close { background: none; border: 0; color: #fff; font-size: 1.5rem; cursor: pointer; line-height: 1; padding: 4px 8px; }
+  .chat-log { flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 10px; background: var(--bg); }
+  .msg { max-width: 85%; padding: 10px 14px; border-radius: 14px; white-space: pre-wrap; word-wrap: break-word; font-size: .95rem; }
+  .msg.bot { align-self: flex-start; background: var(--surface); border: 1px solid var(--line); border-bottom-left-radius: 4px; }
+  .msg.user { align-self: flex-end; background: var(--brand); color: #fff; border-bottom-right-radius: 4px; }
+  .msg.error { align-self: flex-start; background: #fbe9e4; color: #8a3520; border: 1px solid #f0c9bd; }
+  .msg.typing { color: var(--muted); font-style: italic; }
+  .chat-suggest { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 16px 10px; background: var(--bg); }
+  .chat-suggest button {
+    border: 1px solid var(--line); background: var(--surface); color: var(--brand); border-radius: 999px;
+    padding: 6px 12px; font: inherit; font-size: .82rem; cursor: pointer;
+  }
+  .chat-suggest button:hover { border-color: var(--brand); }
+  .chat-form { display: flex; gap: 8px; padding: 12px; border-top: 1px solid var(--line); background: var(--surface); }
+  .chat-form input {
+    flex: 1; min-width: 0; padding: 10px 14px; border: 1px solid var(--line); border-radius: 999px;
+    font: inherit; background: var(--bg); color: var(--ink);
+  }
+  .chat-form input:focus { outline: 2px solid var(--accent); border-color: transparent; }
+  .chat-form button { border: 0; border-radius: 999px; padding: 0 18px; background: var(--brand); color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
+  .chat-form button:disabled { opacity: .5; cursor: default; }
+  .chat-form .mic {
+    flex-shrink: 0; width: 42px; height: 42px; padding: 0; display: grid; place-items: center;
+    background: var(--soft); color: var(--brand);
+  }
+  .chat-form .mic svg { width: 20px; height: 20px; }
+  .chat-form .mic:hover:not(:disabled) { background: var(--line); }
+  .chat-form .mic.recording { background: #c0392b; color: #fff; animation: pulse 1.2s infinite; }
+  .chat-form .mic.busy { opacity: .6; cursor: progress; }
+  @keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(192,57,43,.5); }
+    70% { box-shadow: 0 0 0 10px rgba(192,57,43,0); }
+    100% { box-shadow: 0 0 0 0 rgba(192,57,43,0); }
+  }
+  .mic-status { font-size: .8rem; color: var(--muted); padding: 0 16px 8px; background: var(--surface); }
+  .mic-status.rec { color: #c0392b; font-weight: 600; }
+
+  @media (max-width: 900px) {
+    .nav ul { display: none; }
+    .hero .wrap, .about .wrap, .contact .wrap, .menu-grid { grid-template-columns: 1fr; }
+    .hero-art { max-width: 300px; order: -1; }
+    .grid-3 { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 600px) {
+    section { padding-block: 56px; }
+    .grid-3, .grid-2 { grid-template-columns: 1fr; }
+    .card { padding: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a href="#top" class="logo">
+      <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#e0a243"/><path d="M9 14h12v4a6 6 0 0 1-12 0v-4Z" fill="#4a2a19"/><path d="M21 15h1.5a2 2 0 0 1 0 4H21" stroke="#4a2a19" stroke-width="1.6"/><path d="M13 8c0 1.5 1.5 1.5 1.5 3M17 8c0 1.5 1.5 1.5 1.5 3" stroke="#fff" stroke-width="1.4" stroke-linecap="round"/></svg>
+      Наран Кофе
+    </a>
+    <nav>
+      <ul>
+        <li><a href="#about">Бидний тухай</a></li>
+        <li><a href="#menu">Цэс</a></li>
+        <li><a href="#services">Үйлчилгээ</a></li>
+        <li><a href="#faq">Асуулт</a></li>
+        <li><a href="#contact">Холбоо барих</a></li>
+      </ul>
+    </nav>
+    <a href="tel:99112233" class="btn small">9911-2233</a>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <span class="eyebrow">Улаанбаатар хотын төвд</span>
+        <h1>Өглөө бүр шинээр шарсан <span>кофе</span></h1>
+        <p class="lead">Наран Кофе — гар хийцийн амттан, тав тухтай орчин. Ганцаараа ажиллах, найзуудтайгаа уулзах, жижиг хурал хийхэд тохиромжтой.</p>
+        <div class="actions">
+          <a href="#menu" class="btn">Цэс үзэх</a>
+          <a href="#contact" class="btn ghost">Захиалга өгөх</a>
+        </div>
+        <div class="hero-facts">
+          <div><strong>08:00</strong>Даваа–Баасан нээнэ</div>
+          <div><strong>40</strong>суудал, залгууртай</div>
+          <div><strong>30–45</strong>минутад хүргэнэ</div>
+        </div>
+      </div>
+      <svg class="hero-art" viewBox="0 0 400 400" aria-hidden="true">
+        <circle cx="200" cy="200" r="190" fill="#f4ebe1"/>
+        <circle cx="200" cy="200" r="150" fill="#e0a243" opacity=".18"/>
+        <g stroke="#6b3e26" stroke-width="8" stroke-linecap="round" fill="none" opacity=".55">
+          <path d="M165 95c0 20 18 20 18 42s-18 22-18 42"/>
+          <path d="M205 80c0 22 18 22 18 46s-18 24-18 46"/>
+          <path d="M245 95c0 20 18 20 18 42s-18 22-18 42"/>
+        </g>
+        <ellipse cx="200" cy="320" rx="130" ry="20" fill="#4a2a19" opacity=".15"/>
+        <path d="M100 190h200v40a100 100 0 0 1-200 0v-40Z" fill="#6b3e26"/>
+        <path d="M300 205h18a32 32 0 0 1 0 64h-26" stroke="#6b3e26" stroke-width="16" fill="none"/>
+        <ellipse cx="200" cy="190" rx="100" ry="16" fill="#4a2a19"/>
+        <ellipse cx="200" cy="190" rx="86" ry="11" fill="#a0673f"/>
+        <path d="M180 188c8-6 32-6 40 0" stroke="#f4ebe1" stroke-width="4" stroke-linecap="round" fill="none"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- ABOUT + HOURS -->
+  <section id="about" class="about">
+    <div class="wrap">
+      <div>
+        <span class="eyebrow">Бидний тухай</span>
+        <h2>Хотын төвийн жижиг, дулаан кофе шоп</h2>
+        <p class="lead">Наран Кофе нь Улаанбаатар хотын төвд байрлах жижиг кофе шоп. Бид өглөө бүр шинээр шарсан кофе, гар хийцийн амттан санал болгодог.</p>
+        <div class="address">
+          <b>Хаяг:</b> Сүхбаатар дүүрэг, 1-р хороо, Энхтайваны өргөн чөлөө 12, 1 давхар.<br>
+          <span class="note">Төрийн ордноос алхаад 5 минут. Байрны өмнө 6 машины зогсоол бий.</span>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Ажлын цаг</h3>
+        <table>
+          <tr><td>Даваа – Баасан</td><td class="r price">08:00 – 20:00</td></tr>
+          <tr><td>Бямба – Ням</td><td class="r price">09:00 – 20:00</td></tr>
+          <tr><td>Баярын өдрүүд</td><td class="r price">10:00 – 18:00</td></tr>
+          <tr><td>1-р сарын 1, Цагаан сарын шинийн 1</td><td class="r closed">Амарна</td></tr>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- MENU -->
+  <section id="menu" class="menu">
+    <div class="wrap">
+      <div class="menu-head">
+        <div>
+          <span class="eyebrow">Цэс ба үнэ</span>
+          <h2>Манай цэс</h2>
+        </div>
+        <p class="note">Бүх кофег овъёосны сүүгээр хийж болно (+1,000₮).</p>
+      </div>
+
+      <div class="grid menu-grid">
+        <div class="card">
+          <h3>Ундаа</h3>
+          <table>
+            <thead><tr><th></th><th class="r">Жижиг</th><th class="r">Том</th></tr></thead>
+            <tbody>
+              <tr><td>Американо</td><td class="r price">6,000₮</td><td class="r price">7,000₮</td></tr>
+              <tr><td>Латте</td><td class="r price">7,500₮</td><td class="r price">8,500₮</td></tr>
+              <tr><td>Капучино</td><td class="r price">7,500₮</td><td class="r price">8,500₮</td></tr>
+              <tr><td>Флэт уайт</td><td class="r price">8,000₮</td><td class="r note">—</td></tr>
+              <tr><td>Какао</td><td class="r price">6,500₮</td><td class="r price">7,500₮</td></tr>
+              <tr><td>Ногоон цай</td><td class="r price">5,000₮</td><td class="r price">6,000₮</td></tr>
+              <tr><td>Чацарганы лимонад</td><td class="r price">7,000₮</td><td class="r price">8,000₮</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="menu-side">
+          <div class="card">
+            <h3>Амттан ба хоол</h3>
+            <table>
+              <tr><td>Чизкейк</td><td class="r price">8,000₮</td></tr>
+              <tr><td>Шоколадтай брауни</td><td class="r price">6,500₮</td></tr>
+              <tr><td>Цөцгийн тостой круассан</td><td class="r price">5,500₮</td></tr>
+              <tr><td>Тахиатай сэндвич</td><td class="r price">9,500₮</td></tr>
+              <tr><td>Овъёосны каша <span class="note">(09:00–11:00)</span></td><td class="r price">7,000₮</td></tr>
+            </table>
+          </div>
+          <div class="card">
+            <h3>Нэмэлт</h3>
+            <table>
+              <tr><td>Овъёосны сүү</td><td class="r price">+1,000₮</td></tr>
+              <tr><td>Нэмэлт эспрессо</td><td class="r price">+1,500₮</td></tr>
+              <tr><td>Сироп <span class="note">(ваниль, карамель, самар)</span></td><td class="r price">+800₮</td></tr>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="beans">
+        <div><strong>Шарсан кофены үр, 250 гр</strong><br><span class="note" style="color:#d9c7b6">Гэртээ Наран Кофег амтлаарай</span></div>
+        <span class="price">28,000₮</span>
+      </div>
+      <div class="beans" style="background:var(--surface);color:var(--ink);border:1px solid var(--line)">
+        <div><strong style="color:var(--brand-dark)">Бүтэн чизкейк, 8 зүсэм</strong><br><span class="note">Нэг өдрийн өмнө захиална</span></div>
+        <span class="price" style="color:var(--brand)">56,000₮</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <div class="wrap">
+      <span class="eyebrow">Үйлчилгээ</span>
+      <h2>Танд зориулсан үйлчилгээ</h2>
+      <p class="lead">Кофе уухаас гадна ажиллах, уулзах, хүргүүлж авах боломжтой.</p>
+
+      <div class="grid grid-3" style="margin-top:32px">
+        <div class="card">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13"/><path d="M16 8h4l3 3v5h-7V8Z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></div>
+          <h3>Хүргэлт</h3>
+          <p>Сүхбаатар, Чингэлтэй дүүрэгт 09:00–19:00 цагт. Ихэвчлэн 30–45 минут.</p>
+          <p class="note"><b>20,000₮-өөс дээш</b> захиалгад үнэгүй, түүнээс бага бол 3,000₮. Бусад дүүрэгт одоогоор хүргэхгүй.</p>
+        </div>
+        <div class="card">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M7 20h10M12 16v4"/></svg></div>
+          <h3>Хурлын өрөө</h3>
+          <p>2 давхарт 8 хүний суудалтай. <b>Цагийн 25,000₮</b> — хүн бүрт нэг Американо орсон.</p>
+          <p class="note">Дор хаяж нэг өдрийн өмнө утсаар захиална.</p>
+        </div>
+        <div class="card">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.55a11 11 0 0 1 14 0M1.42 9a16 16 0 0 1 21.16 0M8.53 16.11a6 6 0 0 1 6.95 0"/><circle cx="12" cy="20" r="1"/></svg></div>
+          <h3>Ажиллахад тохиромжтой</h3>
+          <p>Үнэгүй Wi-Fi (нууц үгийг кассаас асууна). 40 суудал, ширээ бүрийн дэргэд цахилгааны залгуур.</p>
+        </div>
+        <div class="card">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2"/><path d="M1 10h22"/></svg></div>
+          <h3>Төлбөр</h3>
+          <p>Бэлэн мөнгө, банкны карт, QPay, SocialPay.</p>
+          <p class="note">Хүргэлтийн захиалгыг QPay-ээр урьдчилан төлнө.</p>
+        </div>
+        <div class="card promo-card">
+          <div class="big">10-дахь</div>
+          <h3>кофе үнэгүй</h3>
+          <p>Гишүүнчлэлийн картыг кассаас үнэгүй аваарай.</p>
+        </div>
+        <div class="card promo-card">
+          <div class="big">−10%</div>
+          <h3>Оюутны хөнгөлөлт</h3>
+          <p>Даваа–Баасан 08:00–10:00 цагт оюутны үнэмлэх үзүүлбэл бүх ундаа хямдарна.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" style="background:var(--soft)">
+    <div class="wrap" style="max-width:820px">
+      <span class="eyebrow">Түгээмэл асуулт</span>
+      <h2>Асуулт, хариулт</h2>
+      <div style="margin-top:28px">
+        <details open>
+          <summary>Урьдчилан захиалга өгч болох уу?</summary>
+          <p>Тийм. 9911-2233 дугаарт залгаж, очих цагаа хэлбэл бэлдээд хүлээж байна.</p>
+        </details>
+        <details>
+          <summary>Сүүгүй, веган сонголт байна уу?</summary>
+          <p>Бүх кофег овъёосны сүүгээр хийж болно (+1,000₮). Какао, ногоон цай, лимонад сүүгүй.</p>
+        </details>
+        <details>
+          <summary>Захиалгат бялуу хийдэг үү?</summary>
+          <p>Одоогоор захиалгат бялуу хийдэггүй. Чизкейкийг бүтнээр нь (8 зүсэм) 56,000₮-өөр нэг өдрийн өмнө захиалж болно.</p>
+        </details>
+        <details>
+          <summary>Тэжээвэр амьтантай орж болох уу?</summary>
+          <p>Гадна талын зуны ширээнд болно. Дотор танхимд оруулахгүй.</p>
+        </details>
+        <details>
+          <summary>Кофены үрийг тусад нь худалддаг уу?</summary>
+          <p>Тийм. 250 граммын шарсан кофены үр 28,000₮.</p>
+        </details>
+        <details>
+          <summary>Ажилд хүн авч байна уу?</summary>
+          <p>Нээлттэй ажлын байрны зарыг Facebook хуудсандаа тавьдаг.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="contact">
+    <div class="wrap">
+      <div>
+        <span class="eyebrow" style="color:var(--accent)">Холбоо барих</span>
+        <h2>Захиалга, асуултаа бидэнд хэлээрэй</h2>
+        <p class="lead">Утсаар залгах эсвэл Facebook хуудсаар мессеж бичиж захиалга өгнө үү.</p>
+        <a href="tel:99112233" class="btn">Одоо залгах</a>
+      </div>
+      <div class="contact-list">
+        <div class="contact-item">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92Z"/></svg></div>
+          <div><small>Утас (08:00 – 20:00)</small><b>9911-2233</b></div>
+        </div>
+        <div class="contact-item">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3Z"/></svg></div>
+          <div><small>Facebook</small><b>Наран Кофе</b></div>
+        </div>
+        <div class="contact-item">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".5" fill="currentColor"/></svg></div>
+          <div><small>Instagram</small><b>@naran.coffee</b></div>
+        </div>
+        <div class="contact-item">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0Z"/><circle cx="12" cy="10" r="3"/></svg></div>
+          <div><small>Хаяг</small><b>Энхтайваны өргөн чөлөө 12, 1 давхар</b></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Наран Кофе · Сүхбаатар дүүрэг, Улаанбаатар</span>
+    <span>Сургалтын жишээ — зохиомол бизнес</span>
+  </div>
+</footer>
+
+<!-- AI ТУСЛАХ -->
+<button class="chat-toggle" id="chatToggle" aria-controls="chatPanel" aria-expanded="false">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"/></svg>
+  AI туслах
+</button>
+
+<div class="chat-panel" id="chatPanel" role="dialog" aria-label="AI туслах" hidden>
+  <div class="chat-head">
+    <div><b>Наран Кофе туслах</b><small>Мэдлэгийн сангаас хариулна</small></div>
+    <button class="chat-close" id="chatClose" aria-label="Хаах">×</button>
+  </div>
+  <div class="chat-log" id="chatLog" aria-live="polite">
+    <div class="msg bot">Сайн байна уу! Цэс, үнэ, ажлын цаг, хүргэлтийн талаар асуугаарай.</div>
+  </div>
+  <div class="chat-suggest" id="chatSuggest">
+    <button type="button">Латте хэд вэ?</button>
+    <button type="button">Хүргэлт үнэгүй юу?</button>
+    <button type="button">Бямба гарагт хэдэд нээх вэ?</button>
+  </div>
+  <form class="chat-form" id="chatForm">
+    <button type="button" class="mic" id="chatMic" aria-label="Дуугаар асуух" title="Дуугаар асуух">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v1a7 7 0 0 0 14 0v-1M12 18v4M8 22h8"/></svg>
+    </button>
+    <input id="chatInput" type="text" maxlength="500" placeholder="Асуултаа бичнэ үү..." autocomplete="off" required>
+    <button type="submit" id="chatSend">Илгээх</button>
+  </form>
+  <div class="mic-status" id="micStatus" hidden></div>
+</div>
+
+<script>
+(() => {
+  const toggle = document.getElementById('chatToggle');
+  const panel = document.getElementById('chatPanel');
+  const closeBtn = document.getElementById('chatClose');
+  const log = document.getElementById('chatLog');
+  const form = document.getElementById('chatForm');
+  const input = document.getElementById('chatInput');
+  const send = document.getElementById('chatSend');
+  const suggest = document.getElementById('chatSuggest');
+  const history = []; // {role, content} — сүүлийн яриаг сервер рүү дамжуулна
+
+  function setOpen(open) {
+    panel.hidden = !open;
+    toggle.setAttribute('aria-expanded', String(open));
+    if (open) input.focus();
+  }
+  toggle.addEventListener('click', () => setOpen(panel.hidden));
+  closeBtn.addEventListener('click', () => setOpen(false));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') setOpen(false); });
+
+  function addMessage(text, type) {
+    const div = document.createElement('div');
+    div.className = 'msg ' + type;
+    div.textContent = text; // textContent: HTML код ажиллахгүй, аюулгүй
+    log.appendChild(div);
+    log.scrollTop = log.scrollHeight;
+    return div;
+  }
+
+  async function ask(question) {
+    question = question.trim();
+    if (!question) return;
+    suggest.hidden = true;
+    addMessage(question, 'user');
+    input.value = '';
+    send.disabled = true;
+    const typing = addMessage('Бичиж байна...', 'bot typing');
+
+    try {
+      const res = await fetch('/api/chat', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ question, history: history.slice(-6) })
+      });
+      const data = await res.json().catch(() => ({}));
+      typing.remove();
+      if (!res.ok || !data.reply) {
+        addMessage(data.error || 'Алдаа гарлаа. Дахин оролдоно уу.', 'error');
+        return;
+      }
+      addMessage(data.reply, 'bot');
+      history.push({ role: 'user', content: question }, { role: 'assistant', content: data.reply });
+    } catch {
+      typing.remove();
+      addMessage('Сервертэй холбогдож чадсангүй.', 'error');
+    } finally {
+      send.disabled = false;
+      input.focus();
+    }
+  }
+
+  form.addEventListener('submit', e => { e.preventDefault(); ask(input.value); });
+  suggest.addEventListener('click', e => { if (e.target.tagName === 'BUTTON') ask(e.target.textContent); });
+
+  /* ---------- Микрофон: бичих → WAV болгох → /api/transcribe ---------- */
+  const mic = document.getElementById('chatMic');
+  const micStatus = document.getElementById('micStatus');
+  const SAMPLE_RATE = 16000;   // Chimege-д тохирох 16kHz, моно, 16-bit WAV
+  const MAX_SECONDS = 60;      // ~1.9MB, Chimege-ийн 3MB хязгаараас бага
+  const MIN_WAV_BYTES = 52000; // Chimege WAV-д дор хаяж 50KB шаарддаг
+  const AudioCtx = window.AudioContext || window.webkitAudioContext;
+  let rec = null; // { ctx, stream, source, node, parts: Float32Array[] }
+  let stopTimer = null, tickTimer = null;
+
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !AudioCtx) mic.hidden = true;
+
+  function showStatus(text, isRec) {
+    micStatus.hidden = !text;
+    micStatus.textContent = text || '';
+    micStatus.classList.toggle('rec', !!isRec);
+  }
+
+  let starting = false;
+  mic.addEventListener('click', async () => {
+    if (rec) { stopRecording(); return; }
+    if (starting) return;
+    starting = true;
+    try { await startRecording(); } finally { starting = false; }
+  });
+
+  // Микрофоны дууг Web Audio-гоор шууд түүхий PCM байдлаар цуглуулна
+  // (MediaRecorder + decodeAudioData зарим хөтчид ажилладаггүй тул ашиглахгүй)
+  async function startRecording() {
+    let stream;
+    try {
+      stream = await navigator.mediaDevices.getUserMedia({
+        audio: { channelCount: 1, echoCancellation: true, noiseSuppression: true }
+      });
+    } catch (err) {
+      console.error('getUserMedia:', err);
+      addMessage('Микрофон ашиглах зөвшөөрөл өгөөгүй эсвэл микрофон олдсонгүй. Хөтчийн тохиргооноос зөвшөөрнө үү.', 'error');
+      return;
+    }
+    const ctx = new AudioCtx();
+    if (ctx.state === 'suspended') await ctx.resume();
+    const source = ctx.createMediaStreamSource(stream);
+    const node = ctx.createScriptProcessor(4096, 1, 1);
+    const parts = [];
+    node.onaudioprocess = e => parts.push(new Float32Array(e.inputBuffer.getChannelData(0)));
+    source.connect(node);
+    node.connect(ctx.destination); // гаралт чимээгүй, гэхдээ холбохгүй бол зарим хөтөч ажиллахгүй
+    rec = { ctx, stream, source, node, parts };
+
+    mic.classList.add('recording');
+    mic.setAttribute('aria-label', 'Бичлэг зогсоох');
+    let seconds = 0;
+    showStatus('● Бичиж байна... 0 сек — дуусахаар микрофон дээр дахин дарна уу', true);
+    tickTimer = setInterval(() => {
+      seconds++;
+      showStatus(`● Бичиж байна... ${seconds} сек — дуусахаар микрофон дээр дахин дарна уу`, true);
+    }, 1000);
+    stopTimer = setTimeout(() => rec && stopRecording(), MAX_SECONDS * 1000);
+  }
+
+  function stopRecording() {
+    clearTimeout(stopTimer); clearInterval(tickTimer);
+    const { ctx, stream, source, node, parts } = rec;
+    rec = null;
+    node.onaudioprocess = null;
+    source.disconnect(); node.disconnect();
+    stream.getTracks().forEach(t => t.stop());
+    const rate = ctx.sampleRate;
+    ctx.close();
+    mic.classList.remove('recording');
+    sendRecording(parts, rate);
+  }
+
+  async function sendRecording(parts, inputRate) {
+    mic.setAttribute('aria-label', 'Дуугаар асуух');
+    mic.disabled = true; mic.classList.add('busy');
+    showStatus('Яриаг текст болгож байна...');
+    try {
+      const wav = toWav(parts, inputRate);
+      if (!wav) { addMessage('Бичлэг хэт богино байна. Дор хаяж 1 секунд ярина уу.', 'error'); return; }
+      const res = await fetch('/api/transcribe', {
+        method: 'POST', headers: { 'Content-Type': 'audio/wav' }, body: wav
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.text) { addMessage(data.error || 'Яриаг текст болгож чадсангүй.', 'error'); return; }
+      input.value = data.text;   // асуултын нүдэнд бичнэ — хэрэглэгч шалгаад "Илгээх" дарна
+      input.focus();
+    } catch (err) {
+      console.error('Бичлэг илгээх:', err);
+      addMessage('Сервертэй холбогдож чадсангүй. Сервер ажиллаж байгаа эсэхийг шалгана уу.', 'error');
+    } finally {
+      mic.disabled = false; mic.classList.remove('busy');
+      showStatus('');
+    }
+  }
+
+  // Түүхий PCM-ийг 16kHz моно 16-bit WAV болгоно
+  function toWav(parts, inputRate) {
+    let total = 0;
+    for (const p of parts) total += p.length;
+    if (total / inputRate < 0.6) return null;
+    const pcm = new Float32Array(total);
+    let offset = 0;
+    for (const p of parts) { pcm.set(p, offset); offset += p.length; }
+
+    // 48000/44100 Hz → 16000 Hz (хэсэг бүрийн дунджийг авна)
+    const ratio = inputRate / SAMPLE_RATE;
+    const outLen = Math.floor(total / ratio);
+    const samples = new Float32Array(outLen);
+    for (let i = 0; i < outLen; i++) {
+      const start = Math.floor(i * ratio), end = Math.min(total, Math.floor((i + 1) * ratio));
+      let sum = 0;
+      for (let j = start; j < end; j++) sum += pcm[j];
+      samples[i] = end > start ? sum / (end - start) : pcm[start] || 0;
+    }
+
+    // 50KB-аас бага бол төгсгөлд нь чимээгүй хэсэг нэмнэ
+    const count = Math.max(samples.length, Math.ceil((MIN_WAV_BYTES - 44) / 2));
+    const buf = new ArrayBuffer(44 + count * 2);
+    const v = new DataView(buf);
+    const str = (o, s) => { for (let i = 0; i < s.length; i++) v.setUint8(o + i, s.charCodeAt(i)); };
+    str(0, 'RIFF'); v.setUint32(4, 36 + count * 2, true); str(8, 'WAVE');
+    str(12, 'fmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+    v.setUint32(24, SAMPLE_RATE, true); v.setUint32(28, SAMPLE_RATE * 2, true);
+    v.setUint16(32, 2, true); v.setUint16(34, 16, true);
+    str(36, 'data'); v.setUint32(40, count * 2, true);
+    for (let i = 0; i < samples.length; i++) {
+      const s = Math.max(-1, Math.min(1, samples[i]));
+      v.setInt16(44 + i * 2, s < 0 ? s * 0x8000 : s * 0x7fff, true);
+    }
+    return new Blob([buf], { type: 'audio/wav' });
+  }
+})();
+</script>
+
+</body>
+</html>
